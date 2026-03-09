@@ -103,5 +103,9 @@ class EliteFluidTank(pos: BlockPos, state: NovaBlockState, data: Compound) :
 class UltimateFluidTank(pos: BlockPos, state: NovaBlockState, data: Compound) :
     FluidTank(Blocks.ULTIMATE_FLUID_TANK.config.entry<Long>("capacity"), pos, state, data)
 
+class MegaFluidTank(pos: BlockPos, state: NovaBlockState, data: Compound) :
+    FluidTank(Blocks.MEGA_FLUID_TANK.config.entry<Long>("capacity"), pos, state, data)
+
 class CreativeFluidTank(pos: BlockPos, state: NovaBlockState, data: Compound) :
     FluidTank(provider(Long.MAX_VALUE), pos, state, data)
+

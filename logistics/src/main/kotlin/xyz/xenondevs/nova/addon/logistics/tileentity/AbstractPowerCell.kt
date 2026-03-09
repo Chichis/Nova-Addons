@@ -270,8 +270,12 @@ private val BASIC_CAPACITY = Blocks.BASIC_POWER_CELL.config.entry<Long>("capacit
 private val ADVANCED_CAPACITY = Blocks.ADVANCED_POWER_CELL.config.entry<Long>("capacity")
 private val ELITE_CAPACITY = Blocks.ELITE_POWER_CELL.config.entry<Long>("capacity")
 private val ULTIMATE_CAPACITY = Blocks.ULTIMATE_POWER_CELL.config.entry<Long>("capacity")
+private val MEGA_CAPACITY = Blocks.MEGA_POWER_CELL.config.entry<Long>("capacity")
 
 class BasicPowerCell(pos: BlockPos, state: NovaBlockState, data: Compound) : PowerCell(BASIC_CAPACITY, pos, state, data)
 class AdvancedPowerCell(pos: BlockPos, state: NovaBlockState, data: Compound) : PowerCell(ADVANCED_CAPACITY, pos, state, data)
 class ElitePowerCell(pos: BlockPos, state: NovaBlockState, data: Compound) : PowerCell(ELITE_CAPACITY, pos, state, data)
 class UltimatePowerCell(pos: BlockPos, state: NovaBlockState, data: Compound) : PowerCell(ULTIMATE_CAPACITY, pos, state, data)
+class MegaPowerCell(pos: BlockPos, state: NovaBlockState, data: Compound) : PowerCell(MEGA_CAPACITY, pos, state, data)
+
+

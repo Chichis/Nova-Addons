@@ -1,0 +1,13 @@
+{
+  "result": "logistics:mega_item_filter",
+  "shape": [
+    "dpd",
+    "pfp",
+    "dpd"
+  ],
+  "ingredients": {
+    "f": "logistics:ultimate_item_filter",
+    "p": "nova:diamond_plate; minecraft:diamond",
+    "d": "nova:star_dust; minecraft:nether_star"
+  }
+}

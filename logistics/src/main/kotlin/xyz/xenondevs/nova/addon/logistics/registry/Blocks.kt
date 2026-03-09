@@ -22,8 +22,11 @@ import xyz.xenondevs.nova.addon.logistics.tileentity.FluidStorageUnit
 import xyz.xenondevs.nova.addon.logistics.tileentity.StorageUnit
 import xyz.xenondevs.nova.addon.logistics.tileentity.TrashCan
 import xyz.xenondevs.nova.addon.logistics.tileentity.UltimateCable
+import xyz.xenondevs.nova.addon.logistics.tileentity.MegaCable
 import xyz.xenondevs.nova.addon.logistics.tileentity.UltimateFluidTank
+import xyz.xenondevs.nova.addon.logistics.tileentity.MegaFluidTank
 import xyz.xenondevs.nova.addon.logistics.tileentity.UltimatePowerCell
+import xyz.xenondevs.nova.addon.logistics.tileentity.MegaPowerCell
 import xyz.xenondevs.nova.addon.logistics.tileentity.VacuumChest
 import xyz.xenondevs.nova.addon.logistics.util.MathUtils
 import xyz.xenondevs.nova.initialize.Init
@@ -56,18 +59,21 @@ object Blocks {
     val ADVANCED_CABLE = cable("advanced", ::AdvancedCable)
     val ELITE_CABLE = cable("elite", ::EliteCable)
     val ULTIMATE_CABLE = cable("ultimate", ::UltimateCable)
+    val MEGA_CABLE = cable("mega", ::MegaCable)
     val CREATIVE_CABLE = cable("creative", ::CreativeCable)
     
     val BASIC_POWER_CELL = powerCell("basic", ::BasicPowerCell)
     val ADVANCED_POWER_CELL = powerCell("advanced", ::AdvancedPowerCell)
     val ELITE_POWER_CELL = powerCell("elite", ::ElitePowerCell)
     val ULTIMATE_POWER_CELL = powerCell("ultimate", ::UltimatePowerCell)
+    val MEGA_POWER_CELL = powerCell("mega", ::MegaPowerCell)
     val CREATIVE_POWER_CELL = powerCell("creative", ::CreativePowerCell)
     
     val BASIC_FLUID_TANK = tank("basic", ::BasicFluidTank)
     val ADVANCED_FLUID_TANK = tank("advanced", ::AdvancedFluidTank)
     val ELITE_FLUID_TANK = tank("elite", ::EliteFluidTank)
     val ULTIMATE_FLUID_TANK = tank("ultimate", ::UltimateFluidTank)
+    val MEGA_FLUID_TANK = tank("mega", ::MegaFluidTank)
     val CREATIVE_FLUID_TANK = tank("creative", ::CreativeFluidTank)
     
     val STORAGE_UNIT = interactiveTileEntity("storage_unit", ::StorageUnit) { behaviors(OTHER, BlockSounds(SoundGroup.STONE)) }
@@ -150,3 +156,4 @@ object Blocks {
         }
     
 }
+

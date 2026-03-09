@@ -18,18 +18,21 @@ object Items {
     val ADVANCED_CABLE = cable(Blocks.ADVANCED_CABLE, "advanced")
     val ELITE_CABLE = cable(Blocks.ELITE_CABLE, "elite")
     val ULTIMATE_CABLE = cable(Blocks.ULTIMATE_CABLE, "ultimate")
+    val MEGA_CABLE = cable(Blocks.MEGA_CABLE, "mega")
     val CREATIVE_CABLE = cable(Blocks.CREATIVE_CABLE, "creative")
     
     val BASIC_POWER_CELL = registerItem(Blocks.BASIC_POWER_CELL)
     val ADVANCED_POWER_CELL = registerItem(Blocks.ADVANCED_POWER_CELL)
     val ELITE_POWER_CELL = registerItem(Blocks.ELITE_POWER_CELL)
     val ULTIMATE_POWER_CELL = registerItem(Blocks.ULTIMATE_POWER_CELL)
+    val MEGA_POWER_CELL = registerItem(Blocks.MEGA_POWER_CELL)
     val CREATIVE_POWER_CELL = registerItem(Blocks.CREATIVE_POWER_CELL)
     
     val BASIC_FLUID_TANK = registerItem(Blocks.BASIC_FLUID_TANK)
     val ADVANCED_FLUID_TANK = registerItem(Blocks.ADVANCED_FLUID_TANK)
     val ELITE_FLUID_TANK = registerItem(Blocks.ELITE_FLUID_TANK)
     val ULTIMATE_FLUID_TANK = registerItem(Blocks.ULTIMATE_FLUID_TANK)
+    val MEGA_FLUID_TANK = registerItem(Blocks.MEGA_FLUID_TANK)
     val CREATIVE_FLUID_TANK = registerItem(Blocks.CREATIVE_FLUID_TANK)
     
     val STORAGE_UNIT = registerItem(Blocks.STORAGE_UNIT, StorageUnitItemBehavior)
@@ -41,6 +44,7 @@ object Items {
     val ADVANCED_ITEM_FILTER = registerItem("advanced_item_filter", ItemFilterBehavior)
     val ELITE_ITEM_FILTER = registerItem("elite_item_filter", ItemFilterBehavior)
     val ULTIMATE_ITEM_FILTER = registerItem("ultimate_item_filter", ItemFilterBehavior)
+    val MEGA_ITEM_FILTER = registerItem("mega_item_filter", ItemFilterBehavior)
     
     val WRENCH = item("wrench") {
         behaviors(WrenchBehavior)
@@ -52,3 +56,4 @@ object Items {
     }
     
 }
+

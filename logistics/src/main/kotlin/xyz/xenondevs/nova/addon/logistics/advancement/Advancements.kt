@@ -39,6 +39,7 @@ object Advancements {
     private val ADVANCED_CABLE = obtainNovaItemAdvancement(Logistics, BASIC_CABLE, Items.ADVANCED_CABLE)
     private val ELITE_CABLE = obtainNovaItemAdvancement(Logistics, ADVANCED_CABLE, Items.ELITE_CABLE)
     private val ULTIMATE_CABLE = obtainNovaItemAdvancement(Logistics, ELITE_CABLE, Items.ULTIMATE_CABLE)
+    private val MEGA_CABLE = obtainNovaItemAdvancement(Logistics, ULTIMATE_CABLE, Items.MEGA_CABLE)
     //</editor-fold>
     
     //<editor-fold desc="Power Cells" defaultstate="collapsed">
@@ -46,6 +47,7 @@ object Advancements {
     private val ADVANCED_POWER_CELL = obtainNovaItemAdvancement(Logistics, BASIC_POWER_CELL, Items.ADVANCED_POWER_CELL)
     private val ELITE_POWER_CELL = obtainNovaItemAdvancement(Logistics, ADVANCED_POWER_CELL, Items.ELITE_POWER_CELL)
     private val ULTIMATE_POWER_CELL = obtainNovaItemAdvancement(Logistics, ELITE_POWER_CELL, Items.ULTIMATE_POWER_CELL)
+    private val MEGA_POWER_CELL = obtainNovaItemAdvancement(Logistics, ULTIMATE_POWER_CELL, Items.MEGA_POWER_CELL)
     //</editor-fold>
     
     //<editor-fold desc="Fluid Storage" defaultstate="collapsed">
@@ -53,7 +55,8 @@ object Advancements {
     private val ADVANCED_FLUID_TANK = obtainNovaItemAdvancement(Logistics, BASIC_FLUID_TANK, Items.ADVANCED_FLUID_TANK)
     private val ELITE_FLUID_TANK = obtainNovaItemAdvancement(Logistics, ADVANCED_FLUID_TANK, Items.ELITE_FLUID_TANK)
     private val ULTIMATE_FLUID_TANK = obtainNovaItemAdvancement(Logistics, ELITE_FLUID_TANK, Items.ULTIMATE_FLUID_TANK)
-    private val FLUID_STORAGE_UNIT = obtainNovaItemAdvancement(Logistics, ULTIMATE_FLUID_TANK, Items.FLUID_STORAGE_UNIT)
+    private val MEGA_FLUID_TANK = obtainNovaItemAdvancement(Logistics, ULTIMATE_FLUID_TANK, Items.MEGA_FLUID_TANK)
+    private val FLUID_STORAGE_UNIT = obtainNovaItemAdvancement(Logistics, MEGA_FLUID_TANK, Items.FLUID_STORAGE_UNIT)
     //</editor-fold>
     
     //<editor-fold desc="Items" defaultstate="collapsed">
@@ -65,10 +68,11 @@ object Advancements {
     @InitFun
     private fun register() {
         AdvancementLoader.registerAdvancements(
-            ROOT, BASIC_CABLE, ADVANCED_CABLE, ELITE_CABLE, ULTIMATE_CABLE, BASIC_POWER_CELL, ADVANCED_POWER_CELL,
-            ELITE_POWER_CELL, ULTIMATE_POWER_CELL, BASIC_FLUID_TANK, ADVANCED_FLUID_TANK, ELITE_FLUID_TANK,
-            ULTIMATE_FLUID_TANK, FLUID_STORAGE_UNIT, TRASH_CAN, VACUUM_CHEST, STORAGE_UNIT
+            ROOT, BASIC_CABLE, ADVANCED_CABLE, ELITE_CABLE, ULTIMATE_CABLE, MEGA_CABLE, BASIC_POWER_CELL, ADVANCED_POWER_CELL,
+            ELITE_POWER_CELL, ULTIMATE_POWER_CELL, MEGA_POWER_CELL, BASIC_FLUID_TANK, ADVANCED_FLUID_TANK, ELITE_FLUID_TANK,
+            ULTIMATE_FLUID_TANK, MEGA_FLUID_TANK, FLUID_STORAGE_UNIT, TRASH_CAN, VACUUM_CHEST, STORAGE_UNIT
         )
     }
     
 }
+

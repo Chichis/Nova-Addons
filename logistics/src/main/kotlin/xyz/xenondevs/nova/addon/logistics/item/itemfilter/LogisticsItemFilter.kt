@@ -11,7 +11,8 @@ private val FILTER_TYPES: Map<Int, NovaItem> = setOf(
     Items.BASIC_ITEM_FILTER,
     Items.ADVANCED_ITEM_FILTER,
     Items.ELITE_ITEM_FILTER,
-    Items.ULTIMATE_ITEM_FILTER
+    Items.ULTIMATE_ITEM_FILTER,
+    Items.MEGA_ITEM_FILTER
 ).associateBy { it.getBehavior<ItemFilterBehavior>().size }
 
 abstract class LogisticsItemFilter : ItemFilter<LogisticsItemFilter> {
@@ -26,3 +27,4 @@ abstract class LogisticsItemFilter : ItemFilter<LogisticsItemFilter> {
     }
     
 }
+

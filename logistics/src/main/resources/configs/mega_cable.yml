@@ -1,0 +1,7 @@
+# The maximum amount of joules that can be transferred per tick.
+energy_transfer_rate: 250000
+# The maximum amount of mB that can be transferred per tick.
+fluid_transfer_rate: 16000
+# The maximum amount of items that can ben transferred per tick.
+item_transfer_rate: 8.0
+

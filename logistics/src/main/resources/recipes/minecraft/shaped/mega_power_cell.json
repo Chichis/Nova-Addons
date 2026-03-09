@@ -1,0 +1,14 @@
+{
+  "result": "logistics:mega_power_cell",
+  "shape": [
+    "pcp",
+    "cbc",
+    "pfp"
+  ],
+  "ingredients": {
+    "p": "minecraft:netherite_ingot",
+    "c": "logistics:mega_cable",
+    "b": "logistics:ultimate_power_cell",
+    "f": "nova:ultimate_machine_frame; logistics:mega_cable"
+  }
+}

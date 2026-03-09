@@ -380,6 +380,13 @@ class UltimateCable(pos: BlockPos, state: NovaBlockState, data: Compound) : Cabl
     pos, state, data
 )
 
+class MegaCable(pos: BlockPos, state: NovaBlockState, data: Compound) : Cable(
+    energyTransferRate(Blocks.MEGA_CABLE),
+    itemTransferRate(Blocks.MEGA_CABLE),
+    fluidTransferRate(Blocks.MEGA_CABLE),
+    pos, state, data
+)
+
 class CreativeCable(pos: BlockPos, state: NovaBlockState, data: Compound) : Cable(
     provider(Long.MAX_VALUE),
     provider(Int.MAX_VALUE),
@@ -404,3 +411,4 @@ private fun fluidTransferRate(block: NovaBlock): Provider<Long> =
         block.config.entry<Double>("fluid_transfer_rate"),
         FluidNetwork.TICK_DELAY_PROVIDER
     ).map { (transferRate, tickDelay) -> (transferRate * tickDelay).roundToLong() }
+

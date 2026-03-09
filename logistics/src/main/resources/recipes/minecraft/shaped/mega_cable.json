@@ -1,0 +1,14 @@
+{
+  "result": "logistics:mega_cable",
+  "amount": 3,
+  "shape": [
+    "gdg",
+    "ccc",
+    "ggg"
+  ],
+  "ingredients": {
+    "g": "minecraft:netherite_ingot",
+    "d": "minecraft:nether_star",
+    "c": "logistics:ultimate_cable"
+  }
+}
