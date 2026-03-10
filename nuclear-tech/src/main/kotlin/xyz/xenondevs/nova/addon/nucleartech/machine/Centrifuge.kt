@@ -1,7 +1,9 @@
 package xyz.xenondevs.nova.addon.nucleartech.machine
 
+import org.bukkit.inventory.ItemStack
 import xyz.xenondevs.cbf.Compound
 import xyz.xenondevs.nova.addon.nucleartech.registry.Blocks.CENTRIFUGE
+import xyz.xenondevs.nova.addon.nucleartech.registry.Items
 import xyz.xenondevs.nova.addon.nucleartech.registry.RecipeTypes
 import xyz.xenondevs.nova.config.entry
 import xyz.xenondevs.nova.world.BlockPos
@@ -19,4 +21,12 @@ class Centrifuge(pos: BlockPos, blockState: NovaBlockState, data: Compound) : Ab
     ENERGY_PER_TICK,
     SPEED,
     RecipeTypes.CENTRIFUGE
-)
+) {
+
+    override fun fallbackRecipeFor(input: ItemStack): LocalConversionRecipe? {
+        return if (input.isSimilar(Items.URANIUM_HEXAFLUORIDE.createItemStack())) {
+            LocalConversionRecipe(Items.ENRICHED_URANIUM.createItemStack(), 320)
+        } else null
+    }
+
+}

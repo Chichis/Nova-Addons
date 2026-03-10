@@ -11,7 +11,6 @@ import org.bukkit.block.BlockFace
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.ClickType
 import org.bukkit.inventory.ItemStack
-import org.bukkit.inventory.RecipeChoice
 import org.bukkit.potion.PotionEffectType
 import org.bukkit.potion.PotionType
 import xyz.xenondevs.cbf.Compound
@@ -45,6 +44,7 @@ import xyz.xenondevs.nova.ui.menu.item.ScrollDownItem
 import xyz.xenondevs.nova.ui.menu.item.ScrollUpItem
 import xyz.xenondevs.nova.ui.menu.sideconfig.OpenSideConfigItem
 import xyz.xenondevs.nova.ui.menu.sideconfig.SideConfigMenu
+import xyz.xenondevs.nova.util.data.getInputStacks
 import xyz.xenondevs.nova.util.item.ItemUtils
 import xyz.xenondevs.nova.world.BlockPos
 import xyz.xenondevs.nova.world.block.state.NovaBlockState
@@ -65,6 +65,8 @@ private val FLUID_CAPACITY = ELECTRIC_BREWING_STAND.config.entry<Long>("fluid_ca
 private val BREW_TIME = ELECTRIC_BREWING_STAND.config.entry<Int>("brew_time")
 
 private val IGNORE_UPDATE_REASON = object : UpdateReason {}
+
+private val NO_CUSTOM_POTION_COLOR = Color(0, 0, 0)
 
 class ElectricBrewingStand(pos: BlockPos, blockState: NovaBlockState, data: Compound) : NetworkedTileEntity(pos, blockState, data) {
     
@@ -150,8 +152,9 @@ class ElectricBrewingStand(pos: BlockPos, blockState: NovaBlockState, data: Comp
             // Potion ingredients
             potionEffects.forEach { effect ->
                 effect.recipe.inputs.forEach { choice ->
-                    require(choice is RecipeChoice.ExactChoice && choice.choices.size == 1)
-                    val itemStack = choice.itemStack
+                    val inputStacks = choice.getInputStacks()
+                    require(inputStacks.size == 1)
+                    val itemStack = inputStacks[0].clone()
                     val firstSimilar = requiredItems.firstOrNull { it.isSimilar(itemStack) }
                     
                     if (firstSimilar != null) firstSimilar.amount++
@@ -199,16 +202,78 @@ class ElectricBrewingStand(pos: BlockPos, blockState: NovaBlockState, data: Comp
         if (requiredItems == null) return
         requiredItemsStatus!!
             .filter { !it.value }
-            .forEach { (item, _) -> requiredItemsStatus!![item] = ingredientsInventory.containsSimilar(item) }
+            .forEach { (item, _) -> requiredItemsStatus!![item] = hasRequiredItems(item) }
         
         menuContainer.forEachMenu<ElectricBrewingStandMenu> { it.ingredientsDisplay.notifyWindows() }
     }
     
     private fun updateAllRequiredStatus() {
         if (requiredItems == null) return
-        requiredItemsStatus = requiredItems!!.associateWithTo(HashMap()) { ingredientsInventory.containsSimilar(it) }
+        requiredItemsStatus = requiredItems!!.associateWithTo(HashMap()) { hasRequiredItems(it) }
         
         menuContainer.forEachMenu<ElectricBrewingStandMenu> { it.ingredientsDisplay.notifyWindows() }
+    }
+    
+    private fun hasRequiredItems(item: ItemStack): Boolean {
+        var amount = 0
+        repeat(ingredientsInventory.size) { slot ->
+            val stack = ingredientsInventory.getItem(slot)
+            if (stack != null && stack.isSimilar(item)) amount += stack.amount
+        }
+
+        return amount >= item.amount
+    }
+
+    private fun removeRequiredItems(item: ItemStack): Boolean {
+        if (!hasRequiredItems(item)) return false
+
+        var amountLeft = item.amount
+        repeat(ingredientsInventory.size) { slot ->
+            if (amountLeft <= 0) return@repeat
+
+            val stack = ingredientsInventory.getItem(slot) ?: return@repeat
+            if (!stack.isSimilar(item)) return@repeat
+
+            if (stack.amount <= amountLeft) {
+                ingredientsInventory.setItem(IGNORE_UPDATE_REASON, slot, null)
+                amountLeft -= stack.amount
+            } else {
+                val newStack = stack.clone().apply { amount -= amountLeft }
+                ingredientsInventory.setItem(IGNORE_UPDATE_REASON, slot, newStack)
+                amountLeft = 0
+            }
+        }
+
+        return amountLeft == 0
+    }
+
+    private fun buildPotionContents() = potionContents().apply {
+        val vanillaPotionType = resolveVanillaPotionType()
+        if (vanillaPotionType != null) {
+            potion(vanillaPotionType)
+        } else {
+            potion(PotionType.WATER)
+            for (effect in potionEffects) addCustomEffect(effect.build())
+        }
+        
+        if (color != NO_CUSTOM_POTION_COLOR) {
+            customColor(org.bukkit.Color.fromRGB(color.red, color.green, color.blue))
+        }
+    }
+    
+    private fun resolveVanillaPotionType(): PotionType? {
+        if (color != NO_CUSTOM_POTION_COLOR || potionEffects.size != 1) return null
+        
+        val effect = potionEffects.single()
+        val effectType = effect.type ?: return null
+        val baseType = PotionType.getByEffect(effectType) ?: return null
+        if (effect.durationLevel > 0 && effect.amplifierLevel > 0) return null
+        
+        return when {
+            effect.amplifierLevel > 0 -> runCatching { PotionType.valueOf("STRONG_${baseType.name}") }.getOrNull()
+            effect.durationLevel > 0 -> runCatching { PotionType.valueOf("LONG_${baseType.name}") }.getOrNull()
+            else -> baseType
+        }
     }
     
     private fun checkBrewingPossibility() {
@@ -216,13 +281,8 @@ class ElectricBrewingStand(pos: BlockPos, blockState: NovaBlockState, data: Comp
             nextPotion = ItemBuilder(potionType)
                 .setAmount(3)
                 .setCustomName(Component.translatable("item.minecraft.potion"))
-                .set(
-                    DataComponentTypes.POTION_CONTENTS,
-                    potionContents().apply {
-                        for (effect in potionEffects) addCustomEffect(effect.build())
-                        customColor(org.bukkit.Color.fromARGB(color.rgb))
-                    }
-                ).get()
+                .set(DataComponentTypes.POTION_CONTENTS, buildPotionContents())
+                .get()
         } else {
             nextPotion = null
             timePassed = 0
@@ -236,13 +296,13 @@ class ElectricBrewingStand(pos: BlockPos, blockState: NovaBlockState, data: Comp
             energyHolder.energy -= energyPerTick
             
             if (++timePassed >= maxBrewTime) {
-                outputInventory.addItem(SELF_UPDATE_REASON, nextPotion!!)
+                if (!requiredItems!!.all(::removeRequiredItems))
+                    throw IllegalStateException("Could not remove all ingredients from the ingredients inventory")
                 
+                fluidTank.takeFluid(1000)
+                outputInventory.addItem(SELF_UPDATE_REASON, nextPotion!!)
                 nextPotion = null
                 timePassed = 0
-                fluidTank.takeFluid(1000)
-                if (!requiredItems!!.all { ingredientsInventory.removeFirstSimilar(IGNORE_UPDATE_REASON, 1, it) == 0 })
-                    throw IllegalStateException("Could not remove all ingredients from the ingredients inventory")
                 updateAllRequiredStatus()
             }
             
@@ -322,8 +382,12 @@ class ElectricBrewingStand(pos: BlockPos, blockState: NovaBlockState, data: Comp
                         DataComponentTypes.POTION_CONTENTS,
                         potionContents()
                             .potion(PotionType.WATER)
-                            .customColor(org.bukkit.Color.fromARGB(color.rgb))
-                            .apply { for (effect in potionEffects) addCustomEffect(effect.build()) }
+                                                        .apply {
+                                if (color != NO_CUSTOM_POTION_COLOR) {
+                                    customColor(org.bukkit.Color.fromRGB(color.red, color.green, color.blue))
+                                }
+                                for (effect in potionEffects) addCustomEffect(effect.build())
+                            }
                     )
             }
             

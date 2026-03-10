@@ -1,7 +1,9 @@
 package xyz.xenondevs.nova.addon.nucleartech.machine
 
+import org.bukkit.inventory.ItemStack
 import xyz.xenondevs.cbf.Compound
 import xyz.xenondevs.nova.addon.nucleartech.registry.Blocks.CRUSHER
+import xyz.xenondevs.nova.addon.nucleartech.registry.Items
 import xyz.xenondevs.nova.addon.nucleartech.registry.RecipeTypes
 import xyz.xenondevs.nova.config.entry
 import xyz.xenondevs.nova.world.BlockPos
@@ -19,4 +21,12 @@ class Crusher(pos: BlockPos, blockState: NovaBlockState, data: Compound) : Abstr
     ENERGY_PER_TICK,
     SPEED,
     RecipeTypes.CRUSHER
-)
+) {
+
+    override fun fallbackRecipeFor(input: ItemStack): LocalConversionRecipe? {
+        return if (input.isSimilar(Items.RAW_URANIUM.createItemStack())) {
+            LocalConversionRecipe(Items.URANIUM_DUST.createItemStack(), 160)
+        } else null
+    }
+
+}

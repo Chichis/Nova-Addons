@@ -1,6 +1,7 @@
 package xyz.xenondevs.nova.addon.nucleartech.machine
 
 import net.kyori.adventure.key.Key
+import org.bukkit.inventory.ItemStack
 import xyz.xenondevs.cbf.Compound
 import xyz.xenondevs.commons.collections.enumSetOf
 import xyz.xenondevs.commons.provider.Provider
@@ -32,6 +33,11 @@ import kotlin.math.max
 
 private val BLOCKED_SIDES = enumSetOf(BlockSide.FRONT)
 
+data class LocalConversionRecipe(
+    val result: ItemStack,
+    val time: Int
+)
+
 abstract class AbstractConversionMachine(
     pos: BlockPos,
     blockState: NovaBlockState,
@@ -56,6 +62,9 @@ abstract class AbstractConversionMachine(
         { RecipeManager.getRecipe(recipeType, it) },
         NovaRecipe::id
     )
+    private var fallbackRecipe: LocalConversionRecipe? = null
+
+    protected abstract fun fallbackRecipeFor(input: ItemStack): LocalConversionRecipe?
 
     override fun handleTick() {
         if (energyHolder.energy < energyPerTick)
@@ -67,24 +76,37 @@ abstract class AbstractConversionMachine(
             if (recipe != null && outputInv.canHold(recipe.result)) {
                 inputInv.addItemAmount(SELF_UPDATE_REASON, 0, -1)
                 currentRecipe = recipe
+                fallbackRecipe = null
                 timeLeft = recipe.time
+            } else {
+                val localRecipe = fallbackRecipeFor(inputItem)
+                if (localRecipe != null && outputInv.canHold(localRecipe.result)) {
+                    inputInv.addItemAmount(SELF_UPDATE_REASON, 0, -1)
+                    currentRecipe = null
+                    fallbackRecipe = localRecipe
+                    timeLeft = localRecipe.time
+                }
             }
         } else {
             timeLeft = max(0, timeLeft - processSpeed)
             energyHolder.energy -= energyPerTick
             if (timeLeft == 0) {
                 currentRecipe?.let { outputInv.addItem(SELF_UPDATE_REASON, it.result) }
+                fallbackRecipe?.let { outputInv.addItem(SELF_UPDATE_REASON, it.result) }
                 currentRecipe = null
+                fallbackRecipe = null
             }
             menuContainer.forEachMenu<ConversionMachineMenu> { it.updateProgress() }
         }
     }
 
     private fun handleInputUpdate(event: ItemPreUpdateEvent) {
-        if (event.updateReason != SELF_UPDATE_REASON
-            && event.newItem != null
-            && RecipeManager.getConversionRecipeFor(recipeType, event.newItem!!) == null) {
-            event.isCancelled = true
+        if (event.updateReason != SELF_UPDATE_REASON && event.newItem != null) {
+            val recipe = RecipeManager.getConversionRecipeFor(recipeType, event.newItem!!)
+            val localRecipe = fallbackRecipeFor(event.newItem!!)
+            if (recipe == null && localRecipe == null) {
+                event.isCancelled = true
+            }
         }
     }
 
@@ -126,7 +148,7 @@ abstract class AbstractConversionMachine(
         }
 
         fun updateProgress() {
-            val recipeTime = currentRecipe?.time ?: 0
+            val recipeTime = currentRecipe?.time ?: fallbackRecipe?.time ?: 0
             progressArrow.percentage = if (recipeTime == 0 || timeLeft == 0) 0.0 else (recipeTime - timeLeft).toDouble() / recipeTime.toDouble()
         }
 
