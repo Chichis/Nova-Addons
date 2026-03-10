@@ -1,0 +1,8 @@
+capacity: 100000
+fuel_time: 1200
+heat_per_tick: 18
+cooling_per_vent: 4
+passive_cooling: 6
+max_heat: 1200
+radiation_radius: 10
+meltdown_power: 8.0

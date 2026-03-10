@@ -3,6 +3,7 @@ rootProject.name = "Nova-Addons"
 include("jetpacks")
 include("logistics")
 include("machines")
+include("nuclear-tech")
 include("simple-upgrades")
 include("vanilla-hammers")
 

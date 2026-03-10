@@ -1,0 +1,5 @@
+{
+  "input": "nuclear_tech:raw_uranium",
+  "result": "nuclear_tech:uranium_dust",
+  "time": 160
+}

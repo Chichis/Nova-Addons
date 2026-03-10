@@ -1,0 +1,12 @@
+{
+  "result": "nuclear_tech:fuel_rod",
+  "shape": [
+    " i ",
+    "iui",
+    " i "
+  ],
+  "ingredients": {
+    "i": "minecraft:iron_ingot",
+    "u": "nuclear_tech:enriched_uranium"
+  }
+}

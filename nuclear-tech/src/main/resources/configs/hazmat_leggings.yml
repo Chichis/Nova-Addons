@@ -1,0 +1,16 @@
+# Wearable Options
+armor: 3
+
+# Damageable Options
+max_durability: 245
+repair_ingredient: minecraft:rabbit_hide
+
+# Enchantable Options
+enchantment_value: 8
+supported_enchantments:
+  - minecraft:protection
+  - minecraft:fire_protection
+  - minecraft:blast_protection
+  - minecraft:projectile_protection
+  - minecraft:unbreaking
+  - minecraft:mending

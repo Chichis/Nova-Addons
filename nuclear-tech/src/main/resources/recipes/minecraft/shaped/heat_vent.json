@@ -1,0 +1,12 @@
+{
+  "result": "nuclear_tech:heat_vent",
+  "shape": [
+    "ici",
+    "c c",
+    "ici"
+  ],
+  "ingredients": {
+    "i": "minecraft:copper_ingot",
+    "c": "nuclear_tech:reactor_casing"
+  }
+}

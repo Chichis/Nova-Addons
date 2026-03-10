@@ -1,0 +1,18 @@
+{
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "nuclear_tech:ore_uranium"
+    ],
+    [],
+    [],
+    [],
+    []
+  ]
+}

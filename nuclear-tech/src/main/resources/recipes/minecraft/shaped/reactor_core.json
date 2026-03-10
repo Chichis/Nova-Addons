@@ -1,0 +1,14 @@
+{
+  "result": "nuclear_tech:reactor_core",
+  "shape": [
+    "ucu",
+    "crc",
+    "unu"
+  ],
+  "ingredients": {
+    "u": "nuclear_tech:enriched_uranium",
+    "c": "nuclear_tech:reactor_casing",
+    "r": "minecraft:redstone_block",
+    "n": "minecraft:netherite_ingot"
+  }
+}

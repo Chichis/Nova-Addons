@@ -1,0 +1,11 @@
+{
+  "result": "nuclear_tech:hazmat_chestplate",
+  "shape": [
+    "r r",
+    "rrr",
+    "rrr"
+  ],
+  "ingredients": {
+    "r": "minecraft:rabbit_hide"
+  }
+}

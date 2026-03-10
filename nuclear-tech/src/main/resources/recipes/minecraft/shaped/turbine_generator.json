@@ -1,0 +1,13 @@
+{
+  "result": "nuclear_tech:turbine_generator",
+  "shape": [
+    "iii",
+    "rfr",
+    "iii"
+  ],
+  "ingredients": {
+    "i": "minecraft:iron_ingot",
+    "r": "minecraft:redstone",
+    "f": "nova:advanced_machine_frame"
+  }
+}

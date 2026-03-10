@@ -1,0 +1,15 @@
+{
+  "result": "nuclear_tech:chemical_processor",
+  "shape": [
+    "gqg",
+    "bmb",
+    "gig"
+  ],
+  "ingredients": {
+    "m": "nova:advanced_machine_frame",
+    "g": "minecraft:glass",
+    "q": "minecraft:quartz",
+    "b": "minecraft:bucket",
+    "i": "minecraft:iron_ingot"
+  }
+}

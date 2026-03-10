@@ -1,0 +1,14 @@
+{
+  "result": "nuclear_tech:crusher",
+  "shape": [
+    "ipi",
+    "gmg",
+    "iii"
+  ],
+  "ingredients": {
+    "m": "nova:basic_machine_frame",
+    "i": "minecraft:iron_ingot",
+    "p": "minecraft:piston",
+    "g": "nova:iron_gear"
+  }
+}

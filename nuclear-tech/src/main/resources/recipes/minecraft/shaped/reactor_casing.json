@@ -1,0 +1,11 @@
+{
+  "result": "nuclear_tech:reactor_casing",
+  "shape": [
+    "iii",
+    "i i",
+    "iii"
+  ],
+  "ingredients": {
+    "i": "minecraft:iron_ingot"
+  }
+}

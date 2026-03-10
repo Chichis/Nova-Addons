@@ -1,0 +1,11 @@
+{
+  "result": "nuclear_tech:hazmat_boots",
+  "shape": [
+    "   ",
+    "r r",
+    "r r"
+  ],
+  "ingredients": {
+    "r": "minecraft:rabbit_hide"
+  }
+}

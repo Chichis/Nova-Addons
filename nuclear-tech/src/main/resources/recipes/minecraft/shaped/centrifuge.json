@@ -1,0 +1,14 @@
+{
+  "result": "nuclear_tech:centrifuge",
+  "shape": [
+    "igi",
+    "mrm",
+    "igi"
+  ],
+  "ingredients": {
+    "m": "nova:advanced_machine_frame",
+    "i": "minecraft:iron_ingot",
+    "g": "minecraft:gold_ingot",
+    "r": "minecraft:redstone_block"
+  }
+}

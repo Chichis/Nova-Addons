@@ -1,0 +1,12 @@
+{
+  "result": "nuclear_tech:control_rod",
+  "shape": [
+    " i ",
+    "ici",
+    " i "
+  ],
+  "ingredients": {
+    "i": "minecraft:iron_ingot",
+    "c": "minecraft:copper_block"
+  }
+}
