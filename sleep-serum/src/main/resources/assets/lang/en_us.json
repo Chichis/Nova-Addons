@@ -1,0 +1,7 @@
+{
+  "item.sleep_serum.poppy_extract": "Poppy Extract",
+  "item.sleep_serum.dream_serum": "Dream Serum",
+  "item.sleep_serum.syringe": "Syringe",
+  "item.sleep_serum.filled_syringe": "Syringe with Dream Serum",
+  "item.sleep_serum.filled_syringe.use": "You wake up at daybreak feeling groggy."
+}

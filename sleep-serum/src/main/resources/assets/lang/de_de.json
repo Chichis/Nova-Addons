@@ -1,0 +1,7 @@
+{
+  "item.sleep_serum.poppy_extract": "Mohnextrakt",
+  "item.sleep_serum.dream_serum": "Schlafserum",
+  "item.sleep_serum.syringe": "Spritze",
+  "item.sleep_serum.filled_syringe": "Spritze mit Schlafserum",
+  "item.sleep_serum.filled_syringe.use": "Du wachst benommen im Morgengrauen auf."
+}

@@ -4,6 +4,7 @@ include("jetpacks")
 include("logistics")
 include("machines")
 include("nuclear-tech")
+include("sleep-serum")
 include("simple-upgrades")
 include("vanilla-hammers")
 

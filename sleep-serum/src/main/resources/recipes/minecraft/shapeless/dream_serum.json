@@ -1,0 +1,7 @@
+{
+  "result": "sleep_serum:dream_serum",
+  "ingredients": {
+    "sleep_serum:poppy_extract": 1,
+    "minecraft:potion[potion_contents={potion: \"minecraft:water\"}]": 1
+  }
+}

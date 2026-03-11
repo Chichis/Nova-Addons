@@ -1,0 +1,11 @@
+{
+  "result": "sleep_serum:syringe",
+  "shape": [
+    " i",
+    "b "
+  ],
+  "ingredients": {
+    "i": "minecraft:iron_ingot",
+    "b": "minecraft:glass_bottle"
+  }
+}
