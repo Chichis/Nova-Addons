@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "pulse_armory:item/scatter_capsule"
+  }
+}

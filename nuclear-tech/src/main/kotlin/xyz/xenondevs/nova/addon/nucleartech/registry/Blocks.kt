@@ -36,11 +36,11 @@ object Blocks {
     private val DEEPSLATE_ORE = Breakable(4.5, setOf(VanillaToolCategories.PICKAXE), VanillaToolTiers.STONE, true, Material.DEEPSLATE)
     private val REACTOR_METAL = Breakable(5.0, setOf(VanillaToolCategories.PICKAXE), VanillaToolTiers.WOOD, true, Material.NETHERITE_BLOCK)
 
-    val CRUSHER = machine("crusher", ::Crusher)
-    val CHEMICAL_PROCESSOR = machine("chemical_processor", ::ChemicalProcessor)
-    val CENTRIFUGE = machine("centrifuge", ::Centrifuge)
-    val REACTOR_CORE = machine("reactor_core", ::ReactorCore)
-    val TURBINE_GENERATOR = machine("turbine_generator", ::TurbineGenerator)
+    val CRUSHER = stateMachine("crusher", ::Crusher)
+    val CHEMICAL_PROCESSOR = stateMachine("chemical_processor", ::ChemicalProcessor)
+    val CENTRIFUGE = stateMachine("centrifuge", ::Centrifuge)
+    val REACTOR_CORE = stateMachine("reactor_core", ::ReactorCore)
+    val TURBINE_GENERATOR = stateMachine("turbine_generator", ::TurbineGenerator)
 
     val REACTOR_CASING = solid("reactor_casing") { behaviors(REACTOR_METAL, BlockSounds(SoundGroup.METAL), BlockDrops) }
     val HEAT_VENT = solid("heat_vent") { behaviors(REACTOR_METAL, BlockSounds(SoundGroup.METAL), BlockDrops) }
@@ -48,7 +48,7 @@ object Blocks {
     val URANIUM_ORE = solid("uranium_ore") { behaviors(UraniumOre, ORE, BlockSounds(SoundGroup.STONE)) }
     val DEEPSLATE_URANIUM_ORE = solid("deepslate_uranium_ore") { behaviors(UraniumOre, DEEPSLATE_ORE, BlockSounds(SoundGroup.DEEPSLATE)) }
 
-    private fun machine(name: String, ctor: TileEntityConstructor): NovaTileEntityBlock = tileEntity(name, ctor) {
+    private fun stateMachine(name: String, ctor: TileEntityConstructor): NovaTileEntityBlock = tileEntity(name, ctor) {
         behaviors(TileEntityLimited, TileEntityDrops, TileEntityInteractive, STONE, BlockSounds(SoundGroup.STONE))
         stateProperties(FACING_HORIZONTAL)
         stateBacked(BackingStateCategory.NOTE_BLOCK, BackingStateCategory.MUSHROOM_BLOCK) { defaultModel.rotated() }

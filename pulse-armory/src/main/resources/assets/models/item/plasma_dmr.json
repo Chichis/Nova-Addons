@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "pulse_armory:item/plasma_dmr"
+  }
+}

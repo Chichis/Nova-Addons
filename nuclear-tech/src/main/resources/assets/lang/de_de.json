@@ -21,5 +21,16 @@
   "menu.nuclear_tech.items.category.nuclear": "Nukleartechnik",
   "menu.nuclear_tech.recipe.crusher": "Zerkleinern",
   "menu.nuclear_tech.recipe.chemical_processor": "Chemische Verarbeitung",
-  "menu.nuclear_tech.recipe.centrifuge": "Zentrifugieren"
+  "menu.nuclear_tech.recipe.centrifuge": "Zentrifugieren",
+  "menu.nuclear_tech.reactor.heat": "Reaktorhitze",
+  "menu.nuclear_tech.reactor.cooling": "Reaktorkuehlung",
+  "menu.nuclear_tech.reactor.status.online": "Reaktorstatus: Online",
+  "menu.nuclear_tech.reactor.status.invalid": "Reaktorstatus: Struktur ungueltig",
+  "menu.nuclear_tech.reactor.heat_line": "Hitze: %s / %s",
+  "menu.nuclear_tech.reactor.cooling_line": "Kuehlung pro Tick: %s",
+  "menu.nuclear_tech.reactor.water_line": "Wasserquellen: %s",
+  "menu.nuclear_tech.reactor.vents_line": "Heat Vents: %s",
+  "menu.nuclear_tech.reactor.fuel_line": "Brennstoff: %s%%",
+  "menu.nuclear_tech.reactor.size_line": "Struktur: %sx%s",
+  "menu.nuclear_tech.reactor.turbines_line": "Turbinen: %s"
 }

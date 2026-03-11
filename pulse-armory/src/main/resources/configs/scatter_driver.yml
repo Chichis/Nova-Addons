@@ -1,0 +1,14 @@
+enabled: true
+class: scatter
+ammo: scatter_capsule
+display_name: Kompressionsblaster
+tier: breach
+rarity: rare
+damage: 2.4
+fire_delay_ticks: 14
+spread: 0.12
+range: 16.0
+magazine: 6
+reload_ticks: 40
+pellets: 6
+action_bar: '{name} {ammo}/{mag} | Streukapseln'

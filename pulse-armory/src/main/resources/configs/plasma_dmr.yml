@@ -1,0 +1,14 @@
+enabled: true
+class: precision
+ammo: precision_cell
+display_name: Plasmagewehr
+tier: marksman
+rarity: epic
+damage: 8.5
+fire_delay_ticks: 14
+spread: 0.008
+range: 48.0
+magazine: 8
+reload_ticks: 44
+pellets: 1
+action_bar: '{name} {ammo}/{mag} | Praezisionszellen'

@@ -1,0 +1,10 @@
+{
+  "item.pulse_armory.light_cell": "Lichtzelle",
+  "item.pulse_armory.carbine_cell": "Karabinerzelle",
+  "item.pulse_armory.scatter_capsule": "Streukapsel",
+  "item.pulse_armory.precision_cell": "Praezisionszelle",
+  "item.pulse_armory.pulse_sidearm": "Impulswerfer",
+  "item.pulse_armory.arc_carbine": "Energiekarabiner",
+  "item.pulse_armory.scatter_driver": "Kompressionsblaster",
+  "item.pulse_armory.plasma_dmr": "Plasmagewehr"
+}

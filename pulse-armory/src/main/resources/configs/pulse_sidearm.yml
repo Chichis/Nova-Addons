@@ -1,0 +1,14 @@
+enabled: true
+class: sidearm
+ammo: light_cell
+display_name: Impulswerfer
+tier: prototype
+rarity: uncommon
+damage: 4.0
+fire_delay_ticks: 6
+spread: 0.035
+range: 28.0
+magazine: 12
+reload_ticks: 32
+pellets: 1
+action_bar: '{name} {ammo}/{mag} | Lichtzellen'

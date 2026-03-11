@@ -1,0 +1,34 @@
+effects:
+  sounds: true
+  particles: true
+
+damage-multipliers:
+  pve: 1.0
+  pvp: 0.85
+
+weapons:
+  pulse_sidearm:
+    enabled: true
+  arc_carbine:
+    enabled: true
+  scatter_driver:
+    enabled: true
+  plasma_dmr:
+    enabled: true
+
+permissions:
+  admin: pulsearmory.admin
+  use:
+    pulse_sidearm: pulsearmory.use.pulse_sidearm
+    arc_carbine: pulsearmory.use.arc_carbine
+    scatter_driver: pulsearmory.use.scatter_driver
+    plasma_dmr: pulsearmory.use.plasma_dmr
+  craft:
+    pulse_sidearm: pulsearmory.craft.pulse_sidearm
+    arc_carbine: pulsearmory.craft.arc_carbine
+    scatter_driver: pulsearmory.craft.scatter_driver
+    plasma_dmr: pulsearmory.craft.plasma_dmr
+    light_cell: pulsearmory.craft.light_cell
+    carbine_cell: pulsearmory.craft.carbine_cell
+    scatter_capsule: pulsearmory.craft.scatter_capsule
+    precision_cell: pulsearmory.craft.precision_cell

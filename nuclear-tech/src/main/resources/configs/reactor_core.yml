@@ -2,7 +2,10 @@ capacity: 100000
 fuel_time: 1200
 heat_per_tick: 18
 cooling_per_vent: 4
+water_cooling_per_source: 2
 passive_cooling: 6
+steam_threshold: 350
 max_heat: 1200
+max_size: 9
 radiation_radius: 10
 meltdown_power: 8.0

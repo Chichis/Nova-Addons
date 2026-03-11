@@ -1,0 +1,14 @@
+enabled: true
+class: carbine
+ammo: carbine_cell
+display_name: Energiekarabiner
+tier: field
+rarity: rare
+damage: 5.5
+fire_delay_ticks: 4
+spread: 0.02
+range: 34.0
+magazine: 18
+reload_ticks: 36
+pellets: 1
+action_bar: '{name} {ammo}/{mag} | Karabinerzellen'
