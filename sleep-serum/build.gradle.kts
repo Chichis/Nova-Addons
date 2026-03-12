@@ -2,7 +2,7 @@ plugins {
     id("addons.common-conventions")
 }
 
-version = "0.1.0"
+version = "1.0.1"
 
 addon {
     name = "Sleep_Serum"

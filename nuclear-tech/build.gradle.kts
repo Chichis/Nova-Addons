@@ -1,8 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("addons.common-conventions")
 }
 
-version = "0.1.0"
+val versionFile = project.layout.projectDirectory.file("version.properties").asFile
+val versionProps = Properties().apply {
+    versionFile.inputStream().use { load(it) }
+}
+val major = versionProps.getProperty("major").toInt()
+val minor = versionProps.getProperty("minor").toInt()
+val patch = versionProps.getProperty("patch").toInt()
+
+version = "$major.$minor.$patch"
 
 dependencies {
     implementation(project(":machines"))
@@ -16,6 +26,17 @@ addon {
     authors = listOf("OpenAI")
     dependency("Machines")
     dependency("Simple_Upgrades")
+}
+
+val bumpPatchVersion by tasks.registering {
+    doLast {
+        val nextPatch = patch + 1
+        versionFile.writeText("major=$major\nminor=$minor\npatch=$nextPatch\n")
+    }
+}
+
+tasks.named("addonJar") {
+    finalizedBy(bumpPatchVersion)
 }
 
 pluginPublish {

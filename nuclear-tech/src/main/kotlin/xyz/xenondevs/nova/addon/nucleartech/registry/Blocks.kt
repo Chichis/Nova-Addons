@@ -38,8 +38,8 @@ object Blocks {
 
     val CRUSHER = stateMachine("crusher", ::Crusher)
     val CHEMICAL_PROCESSOR = stateMachine("chemical_processor", ::ChemicalProcessor)
-    val CENTRIFUGE = stateMachine("centrifuge", ::Centrifuge)
-    val REACTOR_CORE = stateMachine("reactor_core", ::ReactorCore)
+    val CENTRIFUGE = entityMachine("centrifuge", ::Centrifuge)
+    val REACTOR_CORE = entityMachine("reactor_core", ::ReactorCore)
     val TURBINE_GENERATOR = stateMachine("turbine_generator", ::TurbineGenerator)
 
     val REACTOR_CASING = solid("reactor_casing") { behaviors(REACTOR_METAL, BlockSounds(SoundGroup.METAL), BlockDrops) }
@@ -52,6 +52,12 @@ object Blocks {
         behaviors(TileEntityLimited, TileEntityDrops, TileEntityInteractive, STONE, BlockSounds(SoundGroup.STONE))
         stateProperties(FACING_HORIZONTAL)
         stateBacked(BackingStateCategory.NOTE_BLOCK, BackingStateCategory.MUSHROOM_BLOCK) { defaultModel.rotated() }
+    }
+
+    private fun entityMachine(name: String, ctor: TileEntityConstructor): NovaTileEntityBlock = tileEntity(name, ctor) {
+        behaviors(TileEntityLimited, TileEntityDrops, TileEntityInteractive, STONE, BlockSounds(SoundGroup.STONE))
+        stateProperties(FACING_HORIZONTAL)
+        entityBacked { defaultModel.rotated() }
     }
 
     private fun solid(name: String, init: NovaBlockBuilder.() -> Unit): NovaBlock = block(name) {

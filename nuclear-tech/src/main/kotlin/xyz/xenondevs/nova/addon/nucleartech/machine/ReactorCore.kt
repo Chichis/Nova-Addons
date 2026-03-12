@@ -22,6 +22,7 @@ import xyz.xenondevs.nova.addon.nucleartech.radiation.RadiationManager
 import xyz.xenondevs.nova.addon.nucleartech.registry.Blocks
 import xyz.xenondevs.nova.addon.nucleartech.registry.Blocks.REACTOR_CORE
 import xyz.xenondevs.nova.addon.nucleartech.registry.Items
+import xyz.xenondevs.nova.addon.nucleartech.util.NovaItemMatchers
 import xyz.xenondevs.nova.addon.simpleupgrades.gui.OpenUpgradesItem
 import xyz.xenondevs.nova.addon.simpleupgrades.registry.UpgradeTypes
 import xyz.xenondevs.nova.addon.simpleupgrades.storedEnergyHolder
@@ -146,12 +147,12 @@ class ReactorCore(pos: BlockPos, blockState: NovaBlockState, data: Compound) : N
     }
 
     private fun handleFuelUpdate(event: ItemPreUpdateEvent) {
-        event.isCancelled = event.newItem != null && !event.newItem!!.isSimilar(Items.FUEL_ROD.createItemStack())
+        event.isCancelled = event.newItem != null && !NovaItemMatchers.matches(event.newItem, Items.FUEL_ROD.createItemStack())
     }
 
     private fun consumeFuelRod(): Boolean {
         val item = fuelInv.getItem(0) ?: return false
-        if (!item.isSimilar(Items.FUEL_ROD.createItemStack())) return false
+        if (!NovaItemMatchers.matches(item, Items.FUEL_ROD.createItemStack())) return false
         fuelInv.addItemAmount(SELF_UPDATE_REASON, 0, -1)
         return true
     }

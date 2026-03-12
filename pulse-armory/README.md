@@ -10,21 +10,23 @@ Pulse Armory ist ein eigenstaendiges Nova-Addon fuer Paper 1.21.x mit vier survi
 - `src/main/kotlin/.../listener`: Crafting-Permissions und Lifecycle-Hooks.
 - `src/main/resources/config.yml`: globale Multiplikatoren, Effekt-Toggles und Permissions.
 - `src/main/resources/configs/*.yml`: pro Waffe Balancing und Aktivierung.
-- `src/main/resources/assets`: Langdateien, Models und Textur-Platzhalter.
+- `src/main/resources/configs/recipes.yml`: editierbare Crafting-Rezepte fuer Waffen und Munition.
+- `src/main/resources/assets`: Langdateien, Models und Texturen.
 
 ## Werte anpassen
 
 - Globale Optionen liegen in `config.yml`.
 - Jede Waffe hat eine eigene Datei in `configs/` fuer Schaden, Streuung, Magazin, Reload und Feuerrate.
-- Die Crafting-Progression liegt in `registry/CraftingRecipes.kt`.
+- Alle Crafting-Rezepte liegen in `configs/recipes.yml`.
 
 ## Neue Waffen ergaenzen
 
 1. Neues Nova-Item in `registry/Items.kt` registrieren.
 2. Waffe in `registry/ArmoryRegistry.kt` hinterlegen.
 3. Neue `configs/<waffe>.yml` mit Balancingwerten anlegen.
-4. Rezept in `registry/CraftingRecipes.kt` registrieren.
-5. Model/Texture und Sprachschluessel in `assets/` ergaenzen.
+4. Rezept in `configs/recipes.yml` eintragen.
+5. Falls ein neues externes Item als Zutat genutzt wird, den Resolver in `registry/CraftingRecipes.kt` erweitern.
+6. Model/Texture und Sprachschluessel in `assets/` ergaenzen.
 
 ## Assets anpassen
 
@@ -41,3 +43,9 @@ $env:Path="$env:JAVA_HOME\bin;$env:Path"
 ```
 
 Die gebaute Datei landet unter `pulse-armory/build/libs/`.
+
+## Versionierung
+
+- Die naechste Build-Version ist `1.0.0`.
+- Nach jedem erfolgreichen `:pulse-armory:addonJar` wird die Patch-Version automatisch fuer den naechsten Build erhoeht.
+- Beispiel: Ein Build erzeugt `1.0.0`, danach steht in `version.properties` automatisch `1.0.1`.

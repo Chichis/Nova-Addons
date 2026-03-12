@@ -1,0 +1,105 @@
+recipes:
+  pulse_sidearm:
+    type: shaped
+    result:
+      item: pulse_armory:pulse_sidearm
+      amount: 1
+    shape:
+      - " rc"
+      - " ip"
+      - "c  "
+    ingredients:
+      r: minecraft:redstone
+      i: minecraft:iron_ingot
+      c: machines:copper_plate
+      p: machines:iron_plate
+
+  arc_carbine:
+    type: shaped
+    result:
+      item: pulse_armory:arc_carbine
+      amount: 1
+    shape:
+      - " gi"
+      - " fm"
+      - " cg"
+    ingredients:
+      g: minecraft:glowstone_dust
+      i: minecraft:iron_ingot
+      f: machines:basic_machine_frame
+      m: machines:iron_gear
+      c: machines:copper_plate
+
+  scatter_driver:
+    type: shaped
+    result:
+      item: pulse_armory:scatter_driver
+      amount: 1
+    shape:
+      - " qg"
+      - " am"
+      - " cp"
+    ingredients:
+      q: minecraft:quartz
+      g: minecraft:gunpowder
+      a: minecraft:amethyst_shard
+      m: machines:advanced_machine_frame
+      c: machines:copper_gear
+      p: machines:copper_plate
+
+  plasma_dmr:
+    type: shaped
+    result:
+      item: pulse_armory:plasma_dmr
+      amount: 1
+    shape:
+      - " nd"
+      - " fm"
+      - " lg"
+    ingredients:
+      n: minecraft:netherite_scrap
+      d: minecraft:diamond
+      l: minecraft:lapis_lazuli
+      f: machines:elite_machine_frame
+      m: machines:diamond_gear
+      g: machines:diamond_plate
+
+  light_cell:
+    type: shapeless
+    result:
+      item: pulse_armory:light_cell
+      amount: 8
+    ingredients:
+      - minecraft:redstone
+      - minecraft:copper_ingot
+      - minecraft:glass
+
+  carbine_cell:
+    type: shapeless
+    result:
+      item: pulse_armory:carbine_cell
+      amount: 8
+    ingredients:
+      - minecraft:redstone
+      - minecraft:iron_ingot
+      - minecraft:glowstone_dust
+
+  scatter_capsule:
+    type: shapeless
+    result:
+      item: pulse_armory:scatter_capsule
+      amount: 6
+    ingredients:
+      - minecraft:gunpowder
+      - minecraft:copper_ingot
+      - minecraft:amethyst_shard
+
+  precision_cell:
+    type: shapeless
+    result:
+      item: pulse_armory:precision_cell
+      amount: 4
+    ingredients:
+      - minecraft:lapis_lazuli
+      - minecraft:diamond
+      - minecraft:redstone

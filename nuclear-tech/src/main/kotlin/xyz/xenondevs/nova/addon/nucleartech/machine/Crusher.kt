@@ -5,6 +5,7 @@ import xyz.xenondevs.cbf.Compound
 import xyz.xenondevs.nova.addon.nucleartech.registry.Blocks.CRUSHER
 import xyz.xenondevs.nova.addon.nucleartech.registry.Items
 import xyz.xenondevs.nova.addon.nucleartech.registry.RecipeTypes
+import xyz.xenondevs.nova.addon.nucleartech.util.NovaItemMatchers
 import xyz.xenondevs.nova.config.entry
 import xyz.xenondevs.nova.world.BlockPos
 import xyz.xenondevs.nova.world.block.state.NovaBlockState
@@ -24,7 +25,7 @@ class Crusher(pos: BlockPos, blockState: NovaBlockState, data: Compound) : Abstr
 ) {
 
     override fun fallbackRecipeFor(input: ItemStack): LocalConversionRecipe? {
-        return if (input.isSimilar(Items.RAW_URANIUM.createItemStack())) {
+        return if (NovaItemMatchers.matches(input, Items.RAW_URANIUM.createItemStack())) {
             LocalConversionRecipe(Items.URANIUM_DUST.createItemStack(), 160)
         } else null
     }

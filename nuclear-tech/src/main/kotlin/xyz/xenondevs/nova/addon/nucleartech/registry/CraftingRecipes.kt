@@ -14,6 +14,7 @@ import org.bukkit.inventory.RecipeChoice.ExactChoice
 import org.bukkit.inventory.ShapedRecipe
 import xyz.xenondevs.nova.initialize.Init
 import xyz.xenondevs.nova.initialize.InitStage
+import xyz.xenondevs.nova.util.item.ItemUtils
 import xyz.xenondevs.nova.util.registerEvents
 
 @Init(stage = InitStage.POST_WORLD)
@@ -168,7 +169,7 @@ object CraftingRecipes : Listener {
 
     private fun canPlaceOnCursor(cursor: ItemStack?, result: ItemStack): Boolean {
         if (cursor.isEmpty()) return true
-        if (cursor == null || !cursor.isSimilar(result)) return false
+        if (cursor == null || !matchesNovaOrVanilla(cursor, result)) return false
         return cursor.amount + result.amount <= cursor.maxStackSize
     }
 
@@ -199,7 +200,7 @@ object CraftingRecipes : Listener {
 
     private fun isNuclearRecipeResult(inventory: CraftingInventory): Boolean {
         val result = inventory.result ?: return false
-        return customRecipes.any { result.isSimilar(it.result) }
+        return customRecipes.any { matchesNovaOrVanilla(result, it.result) }
     }
 
     private fun registerCrusher() {
@@ -351,11 +352,20 @@ object CraftingRecipes : Listener {
         }
 
         data class Custom(private val expected: ItemStack) : IngredientMatcher {
-            override fun matches(item: ItemStack?): Boolean = item != null && item.isSimilar(expected)
+            private val expectedId = ItemUtils.getId(expected)
+
+            override fun matches(item: ItemStack?): Boolean = item != null && matchesNovaOrVanilla(item, expected, expectedId)
+        }
+    }
+
+    private fun matchesNovaOrVanilla(item: ItemStack, expected: ItemStack, expectedId: String? = ItemUtils.getId(expected)): Boolean {
+        val itemId = ItemUtils.getId(item)
+        return when {
+            expectedId != null && itemId != null -> itemId == expectedId
+            else -> item.isSimilar(expected)
         }
     }
 
     private fun ItemStack?.isEmpty(): Boolean = this == null || this.type == Material.AIR
 
 }
-

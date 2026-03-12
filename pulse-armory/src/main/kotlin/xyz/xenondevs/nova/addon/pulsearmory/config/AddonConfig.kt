@@ -1,16 +1,19 @@
 package xyz.xenondevs.nova.addon.pulsearmory.config
 
+import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.configuration.file.YamlConfiguration
 import xyz.xenondevs.nova.addon.pulsearmory.PulseArmory
+import xyz.xenondevs.nova.addon.pulsearmory.model.RecipeDefinition
+import xyz.xenondevs.nova.addon.pulsearmory.model.RecipeType
 import xyz.xenondevs.nova.addon.pulsearmory.model.WeaponClass
 import xyz.xenondevs.nova.addon.pulsearmory.model.WeaponProfile
 import java.nio.file.Files
 import java.nio.file.Path
-import kotlin.io.path.inputStream
 
 object AddonConfig {
 
     private lateinit var rootConfig: YamlConfiguration
+    private lateinit var recipeConfig: YamlConfiguration
     private val weaponConfigs = HashMap<String, YamlConfiguration>()
 
     val adminPermission: String
@@ -34,7 +37,9 @@ object AddonConfig {
         saveDefault("configs/arc_carbine.yml")
         saveDefault("configs/scatter_driver.yml")
         saveDefault("configs/plasma_dmr.yml")
+        saveDefault("configs/recipes.yml")
         rootConfig = YamlConfiguration.loadConfiguration(rootPath("config.yml").toFile())
+        recipeConfig = YamlConfiguration.loadConfiguration(rootPath("configs/recipes.yml").toFile())
         weaponConfigs.clear()
         weaponConfigs["pulse_sidearm"] = loadWeapon("pulse_sidearm")
         weaponConfigs["arc_carbine"] = loadWeapon("arc_carbine")
@@ -65,6 +70,44 @@ object AddonConfig {
             enabled = rootConfig.getBoolean("weapons.$itemId.enabled", cfg.getBoolean("enabled", true)),
             actionBarFormat = cfg.getString("action_bar", "{name} {ammo}/{mag} | {ammoType}")!!
         )
+    }
+
+    fun recipeDefinitions(): List<RecipeDefinition> {
+        val recipesSection = recipeConfig.getConfigurationSection("recipes") ?: return emptyList()
+        return recipesSection.getKeys(false).mapNotNull { id ->
+            parseRecipe(id, recipesSection.getConfigurationSection(id) ?: return@mapNotNull null)
+        }
+    }
+
+    private fun parseRecipe(id: String, section: ConfigurationSection): RecipeDefinition? {
+        val resultSection = section.getConfigurationSection("result") ?: return null
+        val resultItemId = resultSection.getString("item") ?: return null
+        val resultAmount = resultSection.getInt("amount", 1)
+        val type = RecipeType.valueOf(section.getString("type", "shaped")!!.uppercase())
+        return when (type) {
+            RecipeType.SHAPED -> {
+                val ingredientsSection = section.getConfigurationSection("ingredients") ?: return null
+                RecipeDefinition(
+                    id = id,
+                    type = type,
+                    resultItemId = resultItemId,
+                    resultAmount = resultAmount,
+                    shape = section.getStringList("shape"),
+                    shapedIngredients = ingredientsSection.getKeys(false).associate { key -> key.single() to (ingredientsSection.getString(key) ?: "") },
+                    shapelessIngredients = emptyList()
+                )
+            }
+
+            RecipeType.SHAPELESS -> RecipeDefinition(
+                id = id,
+                type = type,
+                resultItemId = resultItemId,
+                resultAmount = resultAmount,
+                shape = emptyList(),
+                shapedIngredients = emptyMap(),
+                shapelessIngredients = section.getStringList("ingredients")
+            )
+        }
     }
 
     private fun loadWeapon(id: String): YamlConfiguration =
